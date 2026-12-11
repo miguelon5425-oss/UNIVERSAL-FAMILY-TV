@@ -1,0 +1,27 @@
+name: Validate project scaffold
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON configuration
+        run: |
+          python -m json.tool config/addons.json > /dev/null
+          python -m json.tool config/library.json > /dev/null
+      - name: Validate skin XML
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("skin/addon.xml")
+          print("Skin manifest XML: OK")
+          PY
+      - name: Show project status
+        run: echo "Scaffold validation complete. This workflow does not build an APK."
