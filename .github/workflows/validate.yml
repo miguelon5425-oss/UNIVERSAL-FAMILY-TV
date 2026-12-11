@@ -16,13 +16,41 @@ jobs:
         run: |
           python -m json.tool config/addons.json > /dev/null
           python -m json.tool config/library.json > /dev/null
-      - name: Validate skin XML
+      - name: Validate skin XML and font references
         run: |
           python - <<'PY'
+          import pathlib
           import xml.etree.ElementTree as ET
-          ET.parse("skin/addon.xml")
-          ET.parse("skin/1080i/Home.xml")
-          print("Skin manifest and Home window XML: OK")
+
+          root = pathlib.Path("skin")
+          xml_files = [
+              root / "addon.xml",
+              root / "1080i" / "Home.xml",
+              root / "1080i" / "Font.xml",
+              root / "colors" / "defaults.xml",
+          ]
+          for path in xml_files:
+              ET.parse(path)
+              print(f"XML OK: {path}")
+
+          font_root = ET.parse(root / "1080i" / "Font.xml").getroot()
+          font_names = {
+              node.text.strip()
+              for node in font_root.findall(".//name")
+              if node.text
+          }
+          home_root = ET.parse(root / "1080i" / "Home.xml").getroot()
+          used_fonts = {
+              node.text.strip()
+              for node in home_root.findall(".//font")
+              if node.text
+          }
+          missing = sorted(used_fonts - font_names)
+          if "font13" not in font_names:
+              missing.append("font13 (required fallback)")
+          if missing:
+              raise SystemExit("Undefined skin fonts: " + ", ".join(missing))
+          print("Skin font references: OK")
           PY
       - name: Show project status
         run: echo "Scaffold validation complete. This workflow does not build an APK."
