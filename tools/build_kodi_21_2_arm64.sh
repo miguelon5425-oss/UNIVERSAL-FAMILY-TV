@@ -71,6 +71,6 @@ make -C "$BUILD_DIR" "-j$JOBS"
 make -C "$BUILD_DIR" apk
 
 printf '\n== APK generados (verificar antes de instalar) ==\n'
-find "$SOURCE_DIR" -type f -name '*.apk' -print
+find "$WORK_ROOT" -type f -name '*.apk' -print
 printf '\nIntegración de UNIVERSAL FAMILY TV aplicada.\n'
 printf 'Verifica firma, paquete, arquitectura e instalación antes de distribuir.\n'
