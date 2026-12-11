@@ -20,7 +20,10 @@ command -v java >/dev/null || die "Java/JDK no está instalado."
 command -v cmake >/dev/null || die "CMake no está instalado o no está en PATH."
 command -v python3 >/dev/null || die "Python 3 no está instalado."
 
-JAVA_MAJOR="$(java -version 2>&1 | sed -n '1s/.*version "\\([0-9]*\\).*/\\1/p')"
+JAVA_VERSION="$(java -XshowSettings:properties -version 2>&1 | awk -F "= " '/^[[:space:]]*java.specification.version = / {print $2; exit}')"
+JAVA_MAJOR="${JAVA_VERSION%%.*}"
+if [[ "$JAVA_MAJOR" == "1" ]]; then JAVA_MAJOR="${JAVA_VERSION#1.}"; JAVA_MAJOR="${JAVA_MAJOR%%.*}"; fi
+[[ "$JAVA_MAJOR" =~ ^[0-9]+$ ]] && (( JAVA_MAJOR >= 17 )) || die "Se requiere JDK 17 o superior (detectado: ${JAVA_VERSION:-desconocido})."
 [[ "${JAVA_MAJOR:-0}" -ge 17 ]] || die "Se requiere JDK 17 o superior."
 
 [[ -d "$SDK/platform-tools" ]] || die "No se encuentra Android SDK platform-tools en $SDK."
