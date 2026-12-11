@@ -24,7 +24,6 @@ JAVA_VERSION="$(java -XshowSettings:properties -version 2>&1 | awk -F "= " '/^[[
 JAVA_MAJOR="${JAVA_VERSION%%.*}"
 if [[ "$JAVA_MAJOR" == "1" ]]; then JAVA_MAJOR="${JAVA_VERSION#1.}"; JAVA_MAJOR="${JAVA_MAJOR%%.*}"; fi
 [[ "$JAVA_MAJOR" =~ ^[0-9]+$ ]] && (( JAVA_MAJOR >= 17 )) || die "Se requiere JDK 17 o superior (detectado: ${JAVA_VERSION:-desconocido})."
-[[ "${JAVA_MAJOR:-0}" -ge 17 ]] || die "Se requiere JDK 17 o superior."
 
 [[ -d "$SDK/platform-tools" ]] || die "No se encuentra Android SDK platform-tools en $SDK."
 [[ -d "$SDK/platforms/android-34" ]] || die "Falta Android SDK Platform android-34."
