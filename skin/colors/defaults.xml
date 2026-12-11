@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+  <color name="background">FF101827</color>
+  <color name="panel">CC07111F</color>
+  <color name="primary">FF42D9FF</color>
+  <color name="text">FFE5F2FF</color>
+  <color name="muted">FF9FB3C8</color>
+  <color name="focus">FF42D9FF</color>
+  <color name="button_focus">FF164A65</color>
+  <color name="button_text">FFE5F2FF</color>
+  <color name="disabled">668A9AAF</color>
+  <color name="white">FFFFFFFF</color>
+  <color name="black">FF000000</color>
+</colors>
