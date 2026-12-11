@@ -14,7 +14,7 @@
     </control>
     <control type="label">
       <left>110</left><top>72</top><width>1600</width><height>90</height>
-      <font>font30_title</font><textcolor>FF42D9FF</textcolor>
+      <font>font30</font><textcolor>FF42D9FF</textcolor>
       <label>UNIVERSAL FAMILY TV</label>
     </control>
     <control type="label">
