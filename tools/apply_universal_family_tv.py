@@ -33,7 +33,7 @@ def verify_source(source: Path) -> None:
         fail(f"Se esperaba Kodi {EXPECTED_COMMIT}, pero se encontró {commit}")
 
 
-def prepare_source(source: Path, project_root: Path) -> None:
+def prepare_source(source: Path, project_root: Path | None = None) -> None:
     strings = source / "tools/android/packaging/xbmc/strings.xml.in"
     if not strings.is_file():
         fail(f"No existe la plantilla Android: {strings}")
@@ -47,6 +47,18 @@ def prepare_source(source: Path, project_root: Path) -> None:
             fail(f"No se encontró el marcador Android esperado: {key}")
         content = content.replace(old, new, 1)
     strings.write_text(content, encoding="utf-8")
+
+    version_file = source / "version.txt"
+    if not version_file.is_file():
+        fail(f"No existe version.txt de Kodi: {version_file}")
+    version = version_file.read_text(encoding="utf-8")
+    package_line = re.compile(r"^APP_PACKAGE\\s+[^\\r\\n]+$", re.MULTILINE)
+    version, package_changed = package_line.subn(
+        f"APP_PACKAGE {APP_PACKAGE}", version, count=1
+    )
+    if package_changed != 1:
+        fail("No se encontró APP_PACKAGE en version.txt de Kodi.")
+    version_file.write_text(version, encoding="utf-8")
 
     settings = source / "system/settings/settings.xml"
     if not settings.is_file():
@@ -64,6 +76,7 @@ def prepare_source(source: Path, project_root: Path) -> None:
     settings.write_text(content, encoding="utf-8")
     ET.parse(settings)
 
+    project_root = (project_root or Path(__file__).resolve().parent.parent).resolve()
     renderer = project_root / "tools/prepare_brand_assets.py"
     subprocess.check_call([
         "python3", str(renderer),
