@@ -6,7 +6,7 @@ Proyecto familiar de entretenimiento para Android TV, Fire TV y Windows.
 Preparar una experiencia personalizada basada en Kodi 21.2 Omega, con interfaz táctil y navegación sencilla para películas, series, dibujos animados, TV en vivo y deportes mediante servicios y complementos autorizados.
 
 ## Biblioteca familiar
-Integración prevista con Jellyfin. Cada familia configurará su propio servidor y sus cuentas en el dispositivo.
+Plantilla de conexión y guía inicial incluidas en `config/library.json` y `docs/JELLYFIN_SETUP.md`. Cada dispositivo se conecta al servidor propio desde Kodi/JellyCon; no se almacenan credenciales en el repositorio.
 
 ## Principios
 - No incluye cuentas, contraseñas ni credenciales.
@@ -16,7 +16,7 @@ Integración prevista con Jellyfin. Cada familia configurará su propio servidor
 - No distribuye contenido audiovisual protegido.
 
 ## Estado
-Esta es la base inicial del proyecto, no un APK compilado. La interfaz, integración y compilación Android deben desarrollarse y probarse en etapas posteriores.
+Estado actual: primera pantalla de navegación Kodi y plantilla/guía Jellyfin añadidas. La pantalla y los manifiestos pasan validación XML automatizada; aún falta probar la skin dentro de Kodi, enlazar servicios autorizados y preparar el proceso de compilación. Todavía no existe un APK compilado.
 
 ## Dispositivos objetivo
 - Android ARM64.
