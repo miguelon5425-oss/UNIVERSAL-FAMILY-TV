@@ -1,12 +1,31 @@
 {
   "provider": "jellyfin",
+  "client_addon": {
+    "name": "JellyCon",
+    "package_id": "plugin.video.jellycon"
+  },
   "server_url": "",
+  "connection_mode": "user_configured_on_device",
   "user_configured": false,
   "libraries": [
-    "Movies",
-    "Shows",
-    "Animation"
+    {
+      "name": "Movies",
+      "category": "movies"
+    },
+    {
+      "name": "Shows",
+      "category": "series"
+    },
+    {
+      "name": "Animation",
+      "category": "animation"
+    }
   ],
   "credentials_in_repository": false,
-  "instructions": "Configura la dirección del servidor Jellyfin y la cuenta desde el dispositivo. No guardes contraseñas en GitHub."
+  "security": {
+    "store_password_in_repository": false,
+    "prefer_https_for_remote_access": true,
+    "recommend_individual_limited_accounts": true
+  },
+  "instructions": "Configura la URL y la cuenta directamente en Kodi/JellyCon. No guardes contraseñas, tokens ni direcciones privadas en GitHub."
 }
