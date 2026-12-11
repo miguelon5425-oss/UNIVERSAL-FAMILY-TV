@@ -112,7 +112,9 @@ jobs:
           print("Custom windows 1100-1106: OK")
           print("Skin font references: OK")
           PY
-      - name: Validate Android build script syntax
-        run: bash -n tools/build_kodi_21_2_arm64.sh
+      - name: Validate Android build and integration scripts
+        run: |
+          bash -n tools/build_kodi_21_2_arm64.sh
+          python -m py_compile tools/apply_universal_family_tv.py
       - name: Show project status
         run: echo "Scaffold validation complete. This workflow does not build an APK or run Kodi."
