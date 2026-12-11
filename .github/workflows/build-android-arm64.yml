@@ -1,0 +1,72 @@
+name: Build UNIVERSAL FAMILY TV Android ARM64 APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-arm64:
+    name: Compile Kodi 21.2 for Android ARM64
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;33.0.1
+            ndk;21.4.7075529
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf bison build-essential cmake curl flex gawk gperf libcairo2 lib32stdc++6 lib32z1 lib32z1-dev libcurl4-openssl-dev unzip zip zlib1g-dev
+          python3 -m pip install --user cairosvg
+
+      - name: Verify toolchain
+        run: |
+          java -version
+          cmake --version
+          python3 -c 'import cairosvg; print("CairoSVG OK")'
+          test -d "$ANDROID_HOME/platforms/android-34"
+          test -d "$ANDROID_HOME/ndk/21.4.7075529"
+
+      - name: Build APK
+        env:
+          BUILD_ROOT: ${{ runner.temp }}/kodi-build-work
+          JOBS: '2'
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+        run: |
+          chmod +x tools/build_kodi_21_2_arm64.sh
+          tools/build_kodi_21_2_arm64.sh
+
+      - name: Collect APK and build metadata
+        if: always()
+        run: |
+          mkdir -p build-output
+          find "${{ runner.temp }}/kodi-build-work" -type f -name '*.apk' -exec cp {} build-output/ \; 2>/dev/null || true
+          printf 'Kodi commit: d1a1d48c3cb3722d39264ffdd8132f755ffecd27\n' > build-output/BUILD_INFO.txt
+          printf 'Android target: ARM64 / aarch64\nPackage: com.miguelon5425.universalfamilytv\n' >> build-output/BUILD_INFO.txt
+          ls -lh build-output
+
+      - name: Upload APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: UNIVERSAL-FAMILY-TV-Android-ARM64
+          path: build-output/
+          if-no-files-found: warn
+          retention-days: 7
