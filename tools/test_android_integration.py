@@ -37,8 +37,9 @@ class AndroidIntegrationTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
+    @patch.object(integration.subprocess, "check_call")
     @patch.object(integration.subprocess, "check_output")
-    def test_prepare_sets_standalone_identity_and_default_skin(self, git_head) -> None:
+    def test_prepare_sets_standalone_identity_and_default_skin(self, git_head, render_assets) -> None:
         git_head.return_value = integration.EXPECTED_COMMIT
         integration.prepare_source(self.source)
 
