@@ -114,10 +114,11 @@ El script `tools/build_kodi_21_2_arm64.sh` ahora ejecuta `tools/apply_universal_
 
 1. Comprueba que el checkout sea exactamente el commit Kodi 21.2 fijado.
 2. Cambia el nombre visible Android a **UNIVERSAL FAMILY TV** sin renombrar las bibliotecas internas de Kodi.
-3. Cambia el valor inicial de `lookandfeel.skin` a `skin.universalfamilytv`.
-4. Después de configurar CMake, copia la carpeta completa `skin/` del repositorio al directorio de complementos del prefijo Android, para que el empaquetado pueda incluirla.
+3. Cambia el nombre interno de compilación a `UniversalFamilyTV` y el identificador Android a `com.miguelon5425.universalfamilytv`, para instalarla en paralelo con Kodi oficial.
+4. Cambia el valor inicial de `lookandfeel.skin` a `skin.universalfamilytv`.
+5. Después de configurar CMake, copia la carpeta completa `skin/` del repositorio al directorio de complementos del prefijo Android, para que el empaquetado pueda incluirla.
 
-La personalización del icono y del banner Android todavía está pendiente: por ahora se conservan los recursos gráficos oficiales de Kodi. El identificador de paquete también se conserva como `org.xbmc.kodi`; por eso esta compilación no debe considerarse una instalación paralela garantizada. Si ya hay Kodi instalado, una APK firmada con otra clave puede no actualizarlo y Android puede exigir desinstalar la aplicación anterior, lo que puede borrar sus datos. No la instales encima de una instalación existente sin decidir primero cómo manejar el identificador y hacer una copia de seguridad.
+La personalización del icono y del banner Android todavía está pendiente: por ahora se conservan los recursos gráficos oficiales de Kodi. El identificador Android configurado para esta app es `com.miguelon5425.universalfamilytv`, distinto de `org.xbmc.kodi`, para permitir que ambas aplicaciones coexistan. La firma de publicación debe mantenerse igual entre futuras versiones de UNIVERSAL FAMILY TV para que Android permita actualizaciones normales. No se modifica ni se reemplaza Kodi oficial.
 
 La integración automática del script y la validación de GitHub no equivalen a una compilación real. La APK solo existirá después de ejecutar el build completo en Linux x86_64 con el SDK/NDK indicados y comprobar el resultado en dispositivos.
 
