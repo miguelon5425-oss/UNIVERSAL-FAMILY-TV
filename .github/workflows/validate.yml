@@ -26,16 +26,30 @@ jobs:
           xml_files = [
               root / "addon.xml",
               root / "1080i" / "Home.xml",
-              root / "1080i" / "Custom_1100_Movies.xml",
-              root / "1080i" / "Custom_1101_LiveTV.xml",
-              root / "1080i" / "Custom_1102_Entertainment.xml",
-              root / "1080i" / "Custom_1103_TVShows.xml",
-              root / "1080i" / "Custom_1104_Animation.xml",
-              root / "1080i" / "Custom_1105_Jellyfin.xml",
-              root / "1080i" / "Custom_1106_Settings.xml",
+              root / "1080i" / "custom-1100-movies.xml",
+              root / "1080i" / "custom-1101-live-tv.xml",
+              root / "1080i" / "custom-1102-entertainment.xml",
+              root / "1080i" / "custom-1103-tv-shows.xml",
+              root / "1080i" / "custom-1104-animation.xml",
+              root / "1080i" / "custom-1105-jellyfin.xml",
+              root / "1080i" / "custom-1106-settings.xml",
               root / "1080i" / "Font.xml",
               root / "colors" / "defaults.xml",
           ]
+          expected_windows = {
+              "custom-1100-movies.xml": 1100,
+              "custom-1101-live-tv.xml": 1101,
+              "custom-1102-entertainment.xml": 1102,
+              "custom-1103-tv-shows.xml": 1103,
+              "custom-1104-animation.xml": 1104,
+              "custom-1105-jellyfin.xml": 1105,
+              "custom-1106-settings.xml": 1106,
+          }
+          for filename, expected_id in expected_windows.items():
+              path = root / "1080i" / filename
+              window = ET.parse(path).getroot()
+              if window.tag != "window" or window.get("id") != str(expected_id):
+                  raise SystemExit(f"Invalid custom window ID in {filename}")
           for path in xml_files:
               ET.parse(path)
               print(f"XML OK: {path}")
