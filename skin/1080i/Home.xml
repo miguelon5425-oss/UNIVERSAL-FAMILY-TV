@@ -36,12 +36,12 @@
       <control type="button" id="9020">
         <left>570</left><top>0</top><width>520</width><height>110</height>
         <label>SERIES</label><font>font24</font>
-        <onclick>ActivateWindow(Videos,tvshowtitles)</onclick>
+        <onclick>ActivateWindow(1103)</onclick>
       </control>
       <control type="button" id="9030">
         <left>1140</left><top>0</top><width>520</width><height>110</height>
         <label>DIBUJOS ANIMADOS</label><font>font24</font>
-        <onclick>ActivateWindow(Videos,tvshowtitles)</onclick>
+        <onclick>ActivateWindow(1104)</onclick>
       </control>
       <control type="button" id="9040">
         <left>0</left><top>145</top><width>520</width><height>110</height>
@@ -56,7 +56,7 @@
       <control type="button" id="9060">
         <left>1140</left><top>145</top><width>520</width><height>110</height>
         <label>JELLYFIN · BIBLIOTECA</label><font>font24</font>
-        <onclick>RunAddon(plugin.video.jellycon)</onclick>
+        <onclick>ActivateWindow(1105)</onclick>
       </control>
       <control type="button" id="9070">
         <left>0</left><top>290</top><width>520</width><height>110</height>
@@ -71,7 +71,7 @@
       <control type="button" id="9090">
         <left>1140</left><top>290</top><width>520</width><height>110</height>
         <label>AJUSTES</label><font>font24</font>
-        <onclick>ActivateWindow(Settings)</onclick>
+        <onclick>ActivateWindow(1106)</onclick>
       </control>
     </control>
     <control type="label">
