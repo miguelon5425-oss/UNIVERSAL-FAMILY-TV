@@ -23,7 +23,7 @@ Instala las herramientas base:
 
 ```bash
 sudo apt update
-sudo apt install -y autoconf bison build-essential curl default-jdk flex gawk git gperf lib32stdc++6 lib32z1 lib32z1-dev libcurl4-openssl-dev unzip zip zlib1g-dev
+sudo apt install -y autoconf bison build-essential curl default-jdk flex gawk git gperf lib32stdc++6 lib32z1 lib32z1-dev libcurl4-openssl-dev cmake unzip zip zlib1g-dev
 java --version
 ```
 
