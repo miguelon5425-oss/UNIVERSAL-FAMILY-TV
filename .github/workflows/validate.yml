@@ -26,6 +26,9 @@ jobs:
           xml_files = [
               root / "addon.xml",
               root / "1080i" / "Home.xml",
+    root / "1080i" / "Custom_1100_Movies.xml",
+    root / "1080i" / "Custom_1101_LiveTV.xml",
+    root / "1080i" / "Custom_1102_Entertainment.xml",
               root / "1080i" / "Font.xml",
               root / "colors" / "defaults.xml",
           ]
