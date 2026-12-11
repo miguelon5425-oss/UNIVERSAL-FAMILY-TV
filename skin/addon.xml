@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.universalfamilytv" name="UNIVERSAL FAMILY TV" version="0.1.0" provider-name="UNIVERSAL FAMILY TV">
-  <requires><import addon="xbmc.gui" version="5.17.0"/></requires>
+<addon id="skin.universalfamilytv" name="UNIVERSAL FAMILY TV" version="0.2.0" provider-name="UNIVERSAL FAMILY TV">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0"/>
+  </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9"/>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Family entertainment interface</summary>
-    <description lang="en_GB">Initial custom skin scaffold for UNIVERSAL FAMILY TV.</description>
+    <summary lang="es_ES">Interfaz familiar de entretenimiento</summary>
+    <description lang="es_ES">Interfaz personalizada con accesos a bibliotecas, TV en vivo y servicios configurados por el usuario.</description>
     <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
   </extension>
 </addon>
