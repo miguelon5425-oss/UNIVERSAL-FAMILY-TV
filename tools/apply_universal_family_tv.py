@@ -52,7 +52,7 @@ def prepare_source(source: Path, project_root: Path | None = None) -> None:
     if not version_file.is_file():
         fail(f"No existe version.txt de Kodi: {version_file}")
     version = version_file.read_text(encoding="utf-8")
-    package_line = re.compile(r"^APP_PACKAGE\\s+[^\\r\\n]+$", re.MULTILINE)
+    package_line = re.compile(r"^APP_PACKAGE\s+[^\r\n]+$", re.MULTILINE)
     version, package_changed = package_line.subn(
         f"APP_PACKAGE {APP_PACKAGE}", version, count=1
     )
