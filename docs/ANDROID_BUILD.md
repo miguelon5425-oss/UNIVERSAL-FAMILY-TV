@@ -91,7 +91,6 @@ Configura y compila Kodi:
 
 ```bash
 cd ../..
-make -C tools/depends/target/cmakebuildsys
 mkdir -p "$HOME/kodi-build-arm64"
 make -C tools/depends/target/cmakebuildsys BUILD_DIR="$HOME/kodi-build-arm64"
 cd "$HOME/kodi-build-arm64"
