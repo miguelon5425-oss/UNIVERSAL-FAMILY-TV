@@ -1,0 +1,12 @@
+{
+  "provider": "jellyfin",
+  "server_url": "",
+  "user_configured": false,
+  "libraries": [
+    "Movies",
+    "Shows",
+    "Animation"
+  ],
+  "credentials_in_repository": false,
+  "instructions": "Configura la dirección del servidor Jellyfin y la cuenta desde el dispositivo. No guardes contraseñas en GitHub."
+}
