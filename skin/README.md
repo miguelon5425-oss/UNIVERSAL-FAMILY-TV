@@ -2,14 +2,23 @@
 
 Primera pantalla de navegación para Kodi 21.2 Omega.
 
-## Categorías
-- Películas: abre la biblioteca de películas de Kodi.
-- Series: abre la biblioteca de series de Kodi.
-- Dibujos animados: abre la biblioteca de series; organiza los dibujos en una fuente o biblioteca separada para distinguirlos.
-- TV en vivo: abre los canales PVR de Kodi; requiere configurar un servicio PVR legal.
-- Deportes: abre la sección de vídeos/archivos; se conectará a complementos compatibles después de comprobar sus identificadores y fuentes.
-- Jellyfin, YouTube y Pluto TV: accesos directos a sus complementos conocidos.
+## Menú principal
+- **Películas:** abre los títulos de la biblioteca de películas de Kodi.
+- **Series:** abre los títulos de series de Kodi.
+- **Dibujos animados:** abre la biblioteca de series; separa la animación en una biblioteca Kodi llamada Animation para mantenerla organizada.
+- **TV en vivo:** abre los canales PVR; requiere un servicio PVR legal configurado.
+- **Deportes:** abre el catálogo de complementos de vídeo instalados.
+- **Jellyfin:** ejecuta JellyCon; requiere instalarlo y configurar un servidor propio.
+- **Complementos de vídeo:** abre el catálogo de complementos de Kodi.
+- **YouTube:** ejecuta el complemento de YouTube.
+- **Ajustes:** abre los ajustes de Kodi.
 
-## Importante
-Esta pantalla es una primera implementación funcional de navegación, no una aplicación APK independiente. La skin debe probarse en Kodi 21.2; algunos controles y fuentes pueden requerir ajustes visuales en el dispositivo.
-Los nombres de complementos de terceros mencionados durante la planificación no se instalan automáticamente: antes de enlazarlos hay que confirmar el ID real, la compatibilidad y que la fuente sea autorizada.
+## Diseño
+- Resolución base 1920×1080 (16:9).
+- Fondo oscuro y acentos cian.
+- Botones grandes para mando de TV y pantalla táctil.
+- El foco inicial queda en Películas.
+
+## Limitaciones actuales
+Es la primera pantalla personalizada, no una skin completa ni un APK independiente. Hay que probarla en Kodi 21.2 y completar ventanas, recursos gráficos, fuentes y navegación secundaria.
+Los complementos de terceros están registrados en `config/addons.json`; consulta `docs/ADDON_STATUS.md` para conocer el estado de verificación. Los nombres no se convierten automáticamente en IDs de paquetes.
