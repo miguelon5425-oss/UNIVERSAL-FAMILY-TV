@@ -48,7 +48,6 @@ jobs:
         env:
           BUILD_ROOT: ${{ runner.temp }}/kodi-build-work
           JOBS: '2'
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
         run: |
           chmod +x tools/build_kodi_21_2_arm64.sh
           tools/build_kodi_21_2_arm64.sh
