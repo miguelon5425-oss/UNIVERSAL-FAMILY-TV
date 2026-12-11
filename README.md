@@ -16,7 +16,7 @@ Plantilla de conexión y guía inicial incluidas en `config/library.json` y `doc
 - No distribuye contenido audiovisual protegido.
 
 ## Estado
-Estado actual: primera pantalla de navegación Kodi y plantilla/guía Jellyfin añadidas. La pantalla y los manifiestos pasan validación XML automatizada; aún falta probar la skin dentro de Kodi, enlazar servicios autorizados y preparar el proceso de compilación. Todavía no existe un APK compilado.
+Estado actual: skin personalizada con pantallas principales y secundarias, plantilla/guía Jellyfin y flujo de empaquetado ZIP en GitHub Actions. El ZIP se publica como artefacto de la ejecución del flujo **Package UNIVERSAL FAMILY TV skin**. Consulta `docs/SKIN_INSTALL.md`. La validación automatizada no sustituye las pruebas reales dentro de Kodi; aún falta probar en Android TV, Fire TV y Windows, verificar los complementos y preparar la compilación de la APK. Todavía no existe un APK compilado.
 
 ## Dispositivos objetivo
 - Android ARM64.
