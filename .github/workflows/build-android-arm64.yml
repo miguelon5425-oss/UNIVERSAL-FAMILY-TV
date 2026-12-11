@@ -24,11 +24,7 @@ jobs:
       - name: Set up Android SDK and NDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;33.0.1
-            ndk;21.4.7075529
+          packages: platform-tools,platforms;android-34,build-tools;33.0.1,ndk;21.4.7075529
 
       - name: Install Linux build dependencies
         run: |
