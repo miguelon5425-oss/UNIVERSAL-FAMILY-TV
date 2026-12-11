@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.universalfamilytv" name="UNIVERSAL FAMILY TV" version="0.2.0" provider-name="UNIVERSAL FAMILY TV">
+<addon id="skin.universalfamilytv" name="UNIVERSAL FAMILY TV" version="0.2.1" provider-name="UNIVERSAL FAMILY TV">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
   </requires>
