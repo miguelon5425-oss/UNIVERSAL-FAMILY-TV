@@ -16,26 +16,15 @@ jobs:
         run: |
           python -m json.tool config/addons.json > /dev/null
           python -m json.tool config/library.json > /dev/null
-      - name: Validate skin XML and font references
+      - name: Validate skin XML, windows, navigation and fonts
         run: |
           python - <<'PY'
           import pathlib
+          import re
           import xml.etree.ElementTree as ET
 
           root = pathlib.Path("skin")
-          xml_files = [
-              root / "addon.xml",
-              root / "1080i" / "Home.xml",
-              root / "1080i" / "custom-1100-movies.xml",
-              root / "1080i" / "custom-1101-live-tv.xml",
-              root / "1080i" / "custom-1102-entertainment.xml",
-              root / "1080i" / "custom-1103-tv-shows.xml",
-              root / "1080i" / "custom-1104-animation.xml",
-              root / "1080i" / "custom-1105-jellyfin.xml",
-              root / "1080i" / "custom-1106-settings.xml",
-              root / "1080i" / "Font.xml",
-              root / "colors" / "defaults.xml",
-          ]
+          resolution = root / "1080i"
           expected_windows = {
               "custom-1100-movies.xml": 1100,
               "custom-1101-live-tv.xml": 1101,
@@ -45,36 +34,83 @@ jobs:
               "custom-1105-jellyfin.xml": 1105,
               "custom-1106-settings.xml": 1106,
           }
-          for filename, expected_id in expected_windows.items():
-              path = root / "1080i" / filename
-              window = ET.parse(path).getroot()
-              if window.tag != "window" or window.get("id") != str(expected_id):
-                  raise SystemExit(f"Invalid custom window ID in {filename}")
+          xml_files = [
+              root / "addon.xml",
+              resolution / "Home.xml",
+              *(resolution / name for name in expected_windows),
+              resolution / "Font.xml",
+              root / "colors" / "defaults.xml",
+          ]
+
           for path in xml_files:
+              if not path.is_file():
+                  raise SystemExit(f"Missing required XML: {path}")
               ET.parse(path)
               print(f"XML OK: {path}")
 
-          font_root = ET.parse(root / "1080i" / "Font.xml").getroot()
+          home = ET.parse(resolution / "Home.xml").getroot()
+          if home.tag != "window" or home.get("id") != "10000":
+              raise SystemExit("Home.xml must define window id 10000")
+
+          button_ids = {
+              node.get("id")
+              for node in home.findall(".//control[@type='button']")
+              if node.get("id")
+          }
+          default_control = home.findtext("defaultcontrol", "").strip()
+          if not default_control or default_control not in button_ids:
+              raise SystemExit("Home defaultcontrol does not match a home button")
+
+          actions = {
+              int(match)
+              for node in home.findall(".//onclick")
+              for match in re.findall(r"ActivateWindow\(\s*(\d+)\s*\)", node.text or "")
+          }
+          expected_ids = set(expected_windows.values())
+          if actions != expected_ids:
+              raise SystemExit(
+                  f"Home navigation IDs mismatch: found {sorted(actions)}, "
+                  f"expected {sorted(expected_ids)}"
+              )
+
+          for filename, expected_id in expected_windows.items():
+              path = resolution / filename
+              window = ET.parse(path).getroot()
+              if window.tag != "window" or window.get("id") != str(expected_id):
+                  raise SystemExit(f"Invalid custom window root/ID in {filename}")
+
+          legacy = [
+              *resolution.glob("Custom_*.xml"),
+              *resolution.glob("custom_*.xml"),
+          ]
+          if legacy:
+              raise SystemExit("Nonstandard custom window filenames remain: " +
+                               ", ".join(str(path) for path in legacy))
+
+          font_root = ET.parse(resolution / "Font.xml").getroot()
           font_names = {
               node.text.strip()
               for node in font_root.findall(".//name")
               if node.text
           }
           used_fonts = set()
-          for path in xml_files:
-              if path.name.endswith(".xml") and path.name != "Font.xml" and path != root / "colors" / "defaults.xml":
-                  tree = ET.parse(path)
-                  used_fonts.update(
-                      node.text.strip()
-                      for node in tree.findall(".//font")
-                      if node.text
-                  )
+          for path in [resolution / "Home.xml",
+                       *(resolution / name for name in expected_windows)]:
+              tree = ET.parse(path)
+              used_fonts.update(
+                  node.text.strip()
+                  for node in tree.findall(".//font")
+                  if node.text
+              )
           missing = sorted(used_fonts - font_names)
           if "font13" not in font_names:
               missing.append("font13 (required fallback)")
           if missing:
               raise SystemExit("Undefined skin fonts: " + ", ".join(missing))
+
+          print("Home navigation targets: OK")
+          print("Custom windows 1100-1106: OK")
           print("Skin font references: OK")
           PY
       - name: Show project status
-        run: echo "Scaffold validation complete. This workflow does not build an APK."
+        run: echo "Scaffold validation complete. This workflow does not build an APK or run Kodi."
