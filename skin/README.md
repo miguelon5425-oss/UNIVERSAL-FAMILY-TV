@@ -2,31 +2,34 @@
 
 Base visual personalizada para Kodi 21.2 Omega.
 
-## Pantalla principal y navegación secundaria
-- **Películas:** abre una pantalla secundaria y desde allí la biblioteca de películas de Kodi.
-- **Series:** abre los títulos de series de Kodi.
-- **Dibujos animados:** abre la biblioteca de series; organiza la animación en una biblioteca Kodi llamada Animation.
-- **TV en vivo:** abre una pantalla secundaria con accesos a Canales y Guía; requiere un servicio PVR legal configurado.
-- **Deportes y complementos:** abre una pantalla secundaria con el catálogo de complementos de vídeo y YouTube.
-- **Jellyfin:** ejecuta JellyCon; requiere instalarlo y configurar un servidor propio.
-- **YouTube:** ejecuta el complemento de YouTube.
-- **Ajustes:** abre los ajustes de Kodi.
+## Pantalla principal
+- Películas: abre la pantalla secundaria de películas.
+- Series: abre la pantalla secundaria de series.
+- Dibujos animados: abre una pantalla para la colección Animation.
+- TV en vivo: abre la pantalla secundaria de PVR.
+- Deportes: abre el catálogo de complementos de vídeo.
+- Jellyfin: abre una pantalla con accesos a JellyCon y ajustes.
+- Complementos de vídeo y YouTube: accesos a los servicios correspondientes.
+- Ajustes: abre una pantalla de configuración.
 
-## Recursos incluidos
-- `1080i/Font.xml`: conjunto de fuentes con fuente de reserva obligatoria `font13`.
+## Pantallas secundarias
+- `Custom_1100_Movies.xml`: acceso a la biblioteca de películas.
+- `Custom_1101_LiveTV.xml`: canales y guía PVR.
+- `Custom_1102_Entertainment.xml`: complementos de vídeo y YouTube.
+- `Custom_1103_TVShows.xml`: acceso a la biblioteca de series.
+- `Custom_1104_Animation.xml`: accesos a la colección de animación y Jellyfin.
+- `Custom_1105_Jellyfin.xml`: JellyCon y ajustes.
+- `Custom_1106_Settings.xml`: ajustes de Kodi y complementos instalados.
+
+## Recursos
+- `1080i/Font.xml`: fuentes de la interfaz.
 - `colors/defaults.xml`: paleta oscura con acento cian.
-- `language/resource.language.es_es/strings.po`: primeras cadenas de idioma español.
-- `1080i/Custom_1100_Movies.xml`: pantalla secundaria de películas.
-- `1080i/Custom_1101_LiveTV.xml`: pantalla secundaria de TV en vivo.
-- `1080i/Custom_1102_Entertainment.xml`: pantalla secundaria de deportes y complementos.
+- `language/resource.language.es_es/strings.po`: primeras cadenas en español.
 
-## Controles y compatibilidad
-- Resolución base 1920×1080 (16:9).
-- Botones grandes y orden lineal para navegación con cruceta/OK/Back en Android TV y Fire TV.
-- Diseño también utilizable con pantalla táctil.
-- Los controles de foco todavía deben probarse con mandos y dispositivos reales.
-- El conjunto de fuentes usa `arial.ttf` del directorio de fuentes compartidas de Kodi; si el dispositivo no la proporciona, se deberá incluir una fuente redistribuible compatible.
+## Android TV y Fire TV
+Los controles tienen áreas grandes y navegación espacial para cruceta, OK y Atrás. El diseño también admite interacción táctil. La navegación con mandos físicos debe verificarse en dispositivos reales antes de declarar compatibilidad probada.
 
-## Estado y limitaciones
-Esta es una base de skin en desarrollo, no una skin completa certificada ni un APK independiente. La validación de GitHub Actions comprueba sintaxis XML y referencias de fuentes, pero no sustituye la ejecución dentro de Kodi.
-Los complementos externos están registrados en `config/addons.json`; consulta `docs/ADDON_STATUS.md`. Los nombres no se convierten automáticamente en IDs de paquetes ni se consideran instalados.
+## Limitaciones y estado
+Esta es una skin en desarrollo, no una skin completa certificada ni un APK independiente. GitHub Actions valida sintaxis XML, JSON y referencias de fuentes; no ejecuta Kodi ni comprueba el comportamiento visual.
+La pantalla de animación reutiliza la biblioteca de series de Kodi como alternativa. Para una colección separada, crea una biblioteca Animation en Kodi/Jellyfin y configúrala en JellyCon.
+Los complementos de terceros están documentados en `config/addons.json`; consulta `docs/ADDON_STATUS.md`. Sus nombres no implican que estén instalados o verificados.
