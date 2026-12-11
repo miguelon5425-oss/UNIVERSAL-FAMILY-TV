@@ -4,6 +4,7 @@ set -Eeuo pipefail
 KODI_TAG="21.2-Omega"
 KODI_COMMIT="d1a1d48c3cb3722d39264ffdd8132f755ffecd27"
 WORK_ROOT="${BUILD_ROOT:-$HOME/kodi-build-work}"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SOURCE_DIR="$WORK_ROOT/kodi-21.2"
 BUILD_DIR="$WORK_ROOT/build-arm64"
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/android-tools/android-sdk-linux}}"
@@ -40,6 +41,10 @@ export ANDROID_HOME="$SDK"
 export ANDROID_SDK_ROOT="$SDK"
 export PATH="$SDK/platform-tools:$PATH"
 
+# Apply the product label and default-skin selection before CMake generates Android files.
+python3 "$PROJECT_ROOT/tools/apply_universal_family_tv.py" \
+  --phase prepare --kodi-source "$SOURCE_DIR"
+
 printf '\n== Kodi %s / ARM64 ==\n' "$KODI_TAG"
 printf 'Commit: %s\nSDK: %s\nNDK: %s\nJobs: %s\n' "$ACTUAL_COMMIT" "$SDK" "$NDK" "$JOBS"
 
@@ -55,9 +60,20 @@ make "-j$JOBS"
 
 cd "$SOURCE_DIR"
 make -C tools/depends/target/cmakebuildsys BUILD_DIR="$BUILD_DIR"
+
+# Stage the skin in the dependency share directory used by Kodi Android packaging.
+DEPENDS_PATH="$(sed -n 's/^DEPENDS_PATH:\\(PATH\\|STRING\\)=//p' "$BUILD_DIR/CMakeCache.txt" | tail -n 1)"
+if [[ -z "$DEPENDS_PATH" ]]; then
+  DEPENDS_PATH="$BUILD_DIR/build"
+fi
+python3 "$PROJECT_ROOT/tools/apply_universal_family_tv.py" \
+  --phase stage --kodi-source "$SOURCE_DIR" --depends-path "$DEPENDS_PATH"
+
 make -C "$BUILD_DIR" "-j$JOBS"
 make -C "$BUILD_DIR" apk
 
 printf '\n== APK generados (verificar antes de instalar) ==\n'
 find "$SOURCE_DIR" -type f -name '*.apk' -print
-printf '\nCompilación base terminada. Esta APK todavía no incluye automáticamente la skin UNIVERSAL FAMILY TV.\n'
+printf '\nIntegración de UNIVERSAL FAMILY TV aplicada.\n'
+printf 'El icono Android aún conserva el recurso upstream de Kodi; falta incorporar el arte final de la marca.\n'
+printf 'Verifica firma, paquete e instalación antes de distribuir.\n'
