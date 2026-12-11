@@ -1,31 +1,174 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "base": "Kodi 21.2 Omega",
   "real_debrid": false,
-  "policy": "Instalar únicamente complementos oficiales o de fuentes autorizadas.",
-  "categories": {
-    "movies": [],
-    "series": [],
-    "animation": [],
-    "live_tv": [],
-    "sports": []
-  },
-  "suggested_official_addons": [
+  "policy": "Instalar únicamente complementos de fuentes autorizadas y respetando las leyes y condiciones de cada servicio.",
+  "user_requested_addons": [
     {
-      "id": "plugin.video.jellycon",
+      "name": "Scrubs V2",
+      "categories": [
+        "movies",
+        "series"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "The Crew",
+      "categories": [
+        "movies",
+        "series"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "Elementum",
+      "categories": [
+        "movies",
+        "series"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "Jacktook",
+      "categories": [
+        "movies",
+        "series"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "Aliunde",
+      "categories": [
+        "movies",
+        "series"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "DaddyLive",
+      "categories": [
+        "live_tv",
+        "sports"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "Ghost",
+      "categories": [
+        "movies",
+        "series",
+        "live_tv"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "Rising Tides",
+      "categories": [
+        "sports"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "SportHD",
+      "categories": [
+        "sports"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "The Loop",
+      "categories": [
+        "sports"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    },
+    {
+      "name": "Mad Titan Sports",
+      "categories": [
+        "sports"
+      ],
+      "package_id": null,
+      "status": "pending_source_and_id_verification"
+    }
+  ],
+  "additional_user_accepted_addons": [
+    {
       "name": "JellyCon",
+      "package_id": "plugin.video.jellycon",
       "purpose": "Acceso a bibliotecas Jellyfin"
     },
     {
-      "id": "plugin.video.youtube",
       "name": "YouTube",
+      "package_id": "plugin.video.youtube",
       "purpose": "Contenido publicado en YouTube"
     },
     {
-      "id": "plugin.video.plutotv",
       "name": "Pluto TV",
+      "package_id": "plugin.video.plutotv",
       "purpose": "TV gratuita donde esté disponible"
+    },
+    {
+      "name": "Tubi",
+      "package_id": null,
+      "purpose": "Servicio gratuito donde esté disponible"
+    },
+    {
+      "name": "Red Bull TV",
+      "package_id": null,
+      "purpose": "Deportes y contenido gratuito"
+    },
+    {
+      "name": "OpenSubtitles",
+      "package_id": null,
+      "purpose": "Subtítulos"
+    },
+    {
+      "name": "Trakt",
+      "package_id": null,
+      "purpose": "Seguimiento y sincronización de listas"
     }
   ],
-  "note": "Verificar disponibilidad regional y compatibilidad con Kodi 21.2 antes de instalar."
+  "categories": {
+    "movies": [
+      "Scrubs V2",
+      "The Crew",
+      "Elementum",
+      "Jacktook",
+      "Aliunde",
+      "Ghost"
+    ],
+    "series": [
+      "Scrubs V2",
+      "The Crew",
+      "Elementum",
+      "Jacktook",
+      "Aliunde",
+      "Ghost"
+    ],
+    "animation": [],
+    "live_tv": [
+      "DaddyLive",
+      "Ghost",
+      "Pluto TV"
+    ],
+    "sports": [
+      "DaddyLive",
+      "Rising Tides",
+      "SportHD",
+      "The Loop",
+      "Mad Titan Sports",
+      "Red Bull TV"
+    ]
+  },
+  "note": "Los complementos de terceros se registran según los nombres proporcionados por el usuario. Sus identificadores de paquete, repositorios, disponibilidad y compatibilidad con Kodi 21.2 deben verificarse antes de generar accesos de instalación. No se incluyen credenciales ni enlaces a emisiones."
 }
