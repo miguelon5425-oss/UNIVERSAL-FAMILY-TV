@@ -31,7 +31,7 @@
       <control type="button" id="9010">
         <left>0</left><top>0</top><width>520</width><height>110</height>
         <label>PELÍCULAS</label><font>font24</font>
-        <onclick>ActivateWindow(Videos,movietitles)</onclick>
+        <onclick>ActivateWindow(1100)</onclick>
       </control>
       <control type="button" id="9020">
         <left>570</left><top>0</top><width>520</width><height>110</height>
@@ -46,12 +46,12 @@
       <control type="button" id="9040">
         <left>0</left><top>145</top><width>520</width><height>110</height>
         <label>TV EN VIVO</label><font>font24</font>
-        <onclick>ActivateWindow(TVChannels)</onclick>
+        <onclick>ActivateWindow(1101)</onclick>
       </control>
       <control type="button" id="9050">
         <left>570</left><top>145</top><width>520</width><height>110</height>
         <label>DEPORTES</label><font>font24</font>
-        <onclick>ActivateWindow(Addons,addons://user/video)</onclick>
+        <onclick>ActivateWindow(1102)</onclick>
       </control>
       <control type="button" id="9060">
         <left>1140</left><top>145</top><width>520</width><height>110</height>
