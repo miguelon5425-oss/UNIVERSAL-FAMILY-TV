@@ -1,71 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="10000">
-  <defaultcontrol>9000</defaultcontrol>
+  <defaultcontrol>9010</defaultcontrol>
   <controls>
     <control type="image">
-      <description>Background</description>
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
       <texture colordiffuse="FF101827">white.png</texture>
       <aspectratio>scale</aspectratio>
     </control>
     <control type="image">
-      <left>0</left><top>0</top><width>1920</width><height>260</height>
+      <left>0</left><top>0</top><width>1920</width><height>275</height>
       <texture colordiffuse="CC07111F">white.png</texture>
     </control>
     <control type="label">
-      <left>110</left><top>72</top><width>1600</width><height>90</height>
+      <left>110</left><top>62</top><width>1600</width><height>90</height>
       <font>font30</font><textcolor>FF42D9FF</textcolor>
       <label>UNIVERSAL FAMILY TV</label>
     </control>
     <control type="label">
-      <left>115</left><top>165</top><width>1600</width><height>45</height>
+      <left>115</left><top>155</top><width>1600</width><height>45</height>
       <font>font18</font><textcolor>FFE5F2FF</textcolor>
       <label>ENTRETENIMIENTO PARA TODA LA FAMILIA</label>
     </control>
+    <control type="label">
+      <left>115</left><top>235</top><width>1600</width><height>42</height>
+      <font>font16</font><textcolor>FF9FB3C8</textcolor>
+      <label>ELIGE UNA CATEGORÍA</label>
+    </control>
     <control type="group">
-      <left>110</left><top>340</top><width>1700</width><height>590</height>
+      <left>110</left><top>330</top><width>1700</width><height>600</height>
       <control type="button" id="9010">
-        <left>0</left><top>0</top><width>520</width><height>105</height>
+        <left>0</left><top>0</top><width>520</width><height>110</height>
         <label>PELÍCULAS</label><font>font24</font>
         <onclick>ActivateWindow(Videos,movietitles)</onclick>
       </control>
       <control type="button" id="9020">
-        <left>570</left><top>0</top><width>520</width><height>105</height>
+        <left>570</left><top>0</top><width>520</width><height>110</height>
         <label>SERIES</label><font>font24</font>
         <onclick>ActivateWindow(Videos,tvshowtitles)</onclick>
       </control>
       <control type="button" id="9030">
-        <left>1140</left><top>0</top><width>520</width><height>105</height>
+        <left>1140</left><top>0</top><width>520</width><height>110</height>
         <label>DIBUJOS ANIMADOS</label><font>font24</font>
         <onclick>ActivateWindow(Videos,tvshowtitles)</onclick>
       </control>
       <control type="button" id="9040">
-        <left>0</left><top>145</top><width>520</width><height>105</height>
+        <left>0</left><top>145</top><width>520</width><height>110</height>
         <label>TV EN VIVO</label><font>font24</font>
         <onclick>ActivateWindow(TVChannels)</onclick>
       </control>
       <control type="button" id="9050">
-        <left>570</left><top>145</top><width>520</width><height>105</height>
+        <left>570</left><top>145</top><width>520</width><height>110</height>
         <label>DEPORTES</label><font>font24</font>
-        <onclick>ActivateWindow(Videos,files)</onclick>
+        <onclick>ActivateWindow(Addons,addons://user/video)</onclick>
       </control>
       <control type="button" id="9060">
-        <left>1140</left><top>145</top><width>520</width><height>105</height>
+        <left>1140</left><top>145</top><width>520</width><height>110</height>
         <label>JELLYFIN · BIBLIOTECA</label><font>font24</font>
         <onclick>RunAddon(plugin.video.jellycon)</onclick>
       </control>
       <control type="button" id="9070">
-        <left>0</left><top>290</top><width>520</width><height>105</height>
+        <left>0</left><top>290</top><width>520</width><height>110</height>
+        <label>COMPLEMENTOS DE VIDEO</label><font>font24</font>
+        <onclick>ActivateWindow(Addons,addons://user/video)</onclick>
+      </control>
+      <control type="button" id="9080">
+        <left>570</left><top>290</top><width>520</width><height>110</height>
         <label>YOUTUBE</label><font>font24</font>
         <onclick>RunAddon(plugin.video.youtube)</onclick>
       </control>
-      <control type="button" id="9080">
-        <left>570</left><top>290</top><width>520</width><height>105</height>
-        <label>PLUTO TV</label><font>font24</font>
-        <onclick>RunAddon(plugin.video.plutotv)</onclick>
-      </control>
       <control type="button" id="9090">
-        <left>1140</left><top>290</top><width>520</width><height>105</height>
+        <left>1140</left><top>290</top><width>520</width><height>110</height>
         <label>AJUSTES</label><font>font24</font>
         <onclick>ActivateWindow(Settings)</onclick>
       </control>
@@ -73,7 +77,7 @@
     <control type="label">
       <left>115</left><top>1000</top><width>1700</width><height>40</height>
       <font>font16</font><textcolor>FF9FB3C8</textcolor>
-      <label>Configura tus propios servicios y biblioteca familiar. Los complementos externos requieren instalación y verificación independiente.</label>
+      <label>Configura tu biblioteca y tus servicios desde Kodi. Los complementos externos deben instalarse y verificarse por separado.</label>
     </control>
   </controls>
 </window>
