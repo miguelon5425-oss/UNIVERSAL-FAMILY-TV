@@ -16,7 +16,7 @@ Plantilla de conexión y guía inicial incluidas en `config/library.json` y `doc
 - No distribuye contenido audiovisual protegido.
 
 ## Estado
-Estado actual: skin personalizada con pantallas principales y secundarias, plantilla/guía Jellyfin y flujo de empaquetado ZIP en GitHub Actions. El ZIP se publica como artefacto de la ejecución del flujo **Package UNIVERSAL FAMILY TV skin**. Consulta `docs/SKIN_INSTALL.md`. La validación automatizada no sustituye las pruebas reales dentro de Kodi; aún falta probar en Android TV, Fire TV y Windows, verificar los complementos y preparar la compilación de la APK. Todavía no existe un APK compilado.
+Estado actual: skin personalizada con pantallas principales y secundarias, plantilla/guía Jellyfin y flujo de empaquetado ZIP en GitHub Actions. El ZIP se publica como artefacto de la ejecución del flujo **Package UNIVERSAL FAMILY TV skin**. Consulta `docs/SKIN_INSTALL.md` para instalar la skin y `docs/DEVICE_TEST_CHECKLIST.md` para las pruebas reales. El plan fijado de compilación Android ARM64 está en `docs/ANDROID_BUILD.md`, con un script reproducible en `tools/build_kodi_21_2_arm64.sh`. La compilación todavía no se ha ejecutado y aún no existe un APK propio compilado ni personalizado. La primera compilación desde el código fuente produce una base Kodi; la integración del branding y de la skin dentro del paquete Android requiere trabajo y pruebas adicionales.
 
 ## Dispositivos objetivo
 - Android ARM64.
