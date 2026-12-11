@@ -115,6 +115,7 @@ jobs:
       - name: Validate Android build and integration scripts
         run: |
           bash -n tools/build_kodi_21_2_arm64.sh
-          python -m py_compile tools/apply_universal_family_tv.py
+          python -m py_compile tools/apply_universal_family_tv.py tools/test_android_integration.py
+          python tools/test_android_integration.py
       - name: Show project status
         run: echo "Scaffold validation complete. This workflow does not build an APK or run Kodi."
