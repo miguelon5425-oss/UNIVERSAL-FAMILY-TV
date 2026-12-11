@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'tools/build_kodi_21_2_arm64.sh'
+      - '.github/workflows/build-android-arm64.yml'
 
 permissions:
   contents: read
