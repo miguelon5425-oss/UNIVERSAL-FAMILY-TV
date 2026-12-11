@@ -18,6 +18,7 @@ command -v git >/dev/null || die "Git no está instalado."
 command -v make >/dev/null || die "Make no está instalado."
 command -v java >/dev/null || die "Java/JDK no está instalado."
 command -v cmake >/dev/null || die "CMake no está instalado o no está en PATH."
+command -v python3 >/dev/null || die "Python 3 no está instalado."
 
 JAVA_MAJOR="$(java -version 2>&1 | sed -n '1s/.*version "\\([0-9]*\\).*/\\1/p')"
 [[ "${JAVA_MAJOR:-0}" -ge 17 ]] || die "Se requiere JDK 17 o superior."
@@ -26,6 +27,8 @@ JAVA_MAJOR="$(java -version 2>&1 | sed -n '1s/.*version "\\([0-9]*\\).*/\\1/p')"
 [[ -d "$SDK/platforms/android-34" ]] || die "Falta Android SDK Platform android-34."
 [[ -d "$SDK/build-tools/33.0.1" ]] || die "Falta Android Build Tools 33.0.1."
 [[ -d "$NDK" ]] || die "Falta Android NDK 21.4.7075529 en $NDK."
+
+python3 -c 'import cairosvg' 2>/dev/null || die "Instala CairoSVG y libcairo2 antes de compilar: python3 -m pip install cairosvg"
 
 mkdir -p "$WORK_ROOT"
 if [[ ! -d "$SOURCE_DIR/.git" ]]; then
@@ -42,7 +45,6 @@ export ANDROID_HOME="$SDK"
 export ANDROID_SDK_ROOT="$SDK"
 export PATH="$SDK/platform-tools:$PATH"
 
-# Apply the product label and default-skin selection before CMake generates Android files.
 python3 "$PROJECT_ROOT/tools/apply_universal_family_tv.py" \
   --phase prepare --kodi-source "$SOURCE_DIR"
 
@@ -62,7 +64,6 @@ make "-j$JOBS"
 cd "$SOURCE_DIR"
 make -C tools/depends/target/cmakebuildsys BUILD_DIR="$BUILD_DIR"
 
-# Stage the skin in the dependency prefix used for Android packaging.
 python3 "$PROJECT_ROOT/tools/apply_universal_family_tv.py" \
   --phase stage --kodi-source "$SOURCE_DIR" --depends-path "$DEPENDS_PREFIX"
 
@@ -72,5 +73,4 @@ make -C "$BUILD_DIR" apk
 printf '\n== APK generados (verificar antes de instalar) ==\n'
 find "$SOURCE_DIR" -type f -name '*.apk' -print
 printf '\nIntegración de UNIVERSAL FAMILY TV aplicada.\n'
-printf 'El icono Android aún conserva el recurso upstream de Kodi; falta incorporar el arte final de la marca.\n'
-printf 'Verifica firma, paquete e instalación antes de distribuir.\n'
+printf 'Verifica firma, paquete, arquitectura e instalación antes de distribuir.\n'
