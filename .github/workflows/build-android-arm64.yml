@@ -2,6 +2,10 @@ name: Build UNIVERSAL FAMILY TV Android ARM64 APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/build_kodi_21_2_arm64.sh'
 
 permissions:
   contents: read
@@ -69,7 +73,7 @@ jobs:
           ls -lh build-output
 
       - name: Upload APK artifact
-        if: always()
+        if: always() && hashFiles('build-output/*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: UNIVERSAL-FAMILY-TV-Android-ARM64
