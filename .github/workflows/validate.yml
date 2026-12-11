@@ -26,9 +26,9 @@ jobs:
           xml_files = [
               root / "addon.xml",
               root / "1080i" / "Home.xml",
-    root / "1080i" / "Custom_1100_Movies.xml",
-    root / "1080i" / "Custom_1101_LiveTV.xml",
-    root / "1080i" / "Custom_1102_Entertainment.xml",
+              root / "1080i" / "Custom_1100_Movies.xml",
+              root / "1080i" / "Custom_1101_LiveTV.xml",
+              root / "1080i" / "Custom_1102_Entertainment.xml",
               root / "1080i" / "Font.xml",
               root / "colors" / "defaults.xml",
           ]
@@ -42,12 +42,15 @@ jobs:
               for node in font_root.findall(".//name")
               if node.text
           }
-          home_root = ET.parse(root / "1080i" / "Home.xml").getroot()
-          used_fonts = {
-              node.text.strip()
-              for node in home_root.findall(".//font")
-              if node.text
-          }
+          used_fonts = set()
+          for path in xml_files:
+              if path.name.endswith(".xml") and path.name != "Font.xml" and path != root / "colors" / "defaults.xml":
+                  tree = ET.parse(path)
+                  used_fonts.update(
+                      node.text.strip()
+                      for node in tree.findall(".//font")
+                      if node.text
+                  )
           missing = sorted(used_fonts - font_names)
           if "font13" not in font_names:
               missing.append("font13 (required fallback)")
