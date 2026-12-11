@@ -13,6 +13,8 @@ from pathlib import Path
 EXPECTED_COMMIT = "d1a1d48c3cb3722d39264ffdd8132f755ffecd27"
 SKIN_ID = "skin.universalfamilytv"
 APP_LABEL = "UNIVERSAL FAMILY TV"
+APP_INTERNAL_NAME = "UniversalFamilyTV"
+APP_PACKAGE = "com.miguelon5425.universalfamilytv"
 
 
 def fail(message: str) -> None:
