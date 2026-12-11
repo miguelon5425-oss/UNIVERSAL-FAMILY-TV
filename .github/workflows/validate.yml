@@ -21,7 +21,8 @@ jobs:
           python - <<'PY'
           import xml.etree.ElementTree as ET
           ET.parse("skin/addon.xml")
-          print("Skin manifest XML: OK")
+          ET.parse("skin/1080i/Home.xml")
+          print("Skin manifest and Home window XML: OK")
           PY
       - name: Show project status
         run: echo "Scaffold validation complete. This workflow does not build an APK."
