@@ -1,24 +1,32 @@
 # UNIVERSAL FAMILY TV — Skin
 
-Primera pantalla de navegación para Kodi 21.2 Omega.
+Base visual personalizada para Kodi 21.2 Omega.
 
-## Menú principal
-- **Películas:** abre los títulos de la biblioteca de películas de Kodi.
+## Pantalla principal y navegación secundaria
+- **Películas:** abre una pantalla secundaria y desde allí la biblioteca de películas de Kodi.
 - **Series:** abre los títulos de series de Kodi.
-- **Dibujos animados:** abre la biblioteca de series; separa la animación en una biblioteca Kodi llamada Animation para mantenerla organizada.
-- **TV en vivo:** abre los canales PVR; requiere un servicio PVR legal configurado.
-- **Deportes:** abre el catálogo de complementos de vídeo instalados.
+- **Dibujos animados:** abre la biblioteca de series; organiza la animación en una biblioteca Kodi llamada Animation.
+- **TV en vivo:** abre una pantalla secundaria con accesos a Canales y Guía; requiere un servicio PVR legal configurado.
+- **Deportes y complementos:** abre una pantalla secundaria con el catálogo de complementos de vídeo y YouTube.
 - **Jellyfin:** ejecuta JellyCon; requiere instalarlo y configurar un servidor propio.
-- **Complementos de vídeo:** abre el catálogo de complementos de Kodi.
 - **YouTube:** ejecuta el complemento de YouTube.
 - **Ajustes:** abre los ajustes de Kodi.
 
-## Diseño
-- Resolución base 1920×1080 (16:9).
-- Fondo oscuro y acentos cian.
-- Botones grandes para mando de TV y pantalla táctil.
-- El foco inicial queda en Películas.
+## Recursos incluidos
+- `1080i/Font.xml`: conjunto de fuentes con fuente de reserva obligatoria `font13`.
+- `colors/defaults.xml`: paleta oscura con acento cian.
+- `language/resource.language.es_es/strings.po`: primeras cadenas de idioma español.
+- `1080i/Custom_1100_Movies.xml`: pantalla secundaria de películas.
+- `1080i/Custom_1101_LiveTV.xml`: pantalla secundaria de TV en vivo.
+- `1080i/Custom_1102_Entertainment.xml`: pantalla secundaria de deportes y complementos.
 
-## Limitaciones actuales
-Es la primera pantalla personalizada, no una skin completa ni un APK independiente. Hay que probarla en Kodi 21.2 y completar ventanas, recursos gráficos, fuentes y navegación secundaria.
-Los complementos de terceros están registrados en `config/addons.json`; consulta `docs/ADDON_STATUS.md` para conocer el estado de verificación. Los nombres no se convierten automáticamente en IDs de paquetes.
+## Controles y compatibilidad
+- Resolución base 1920×1080 (16:9).
+- Botones grandes y orden lineal para navegación con cruceta/OK/Back en Android TV y Fire TV.
+- Diseño también utilizable con pantalla táctil.
+- Los controles de foco todavía deben probarse con mandos y dispositivos reales.
+- El conjunto de fuentes usa `arial.ttf` del directorio de fuentes compartidas de Kodi; si el dispositivo no la proporciona, se deberá incluir una fuente redistribuible compatible.
+
+## Estado y limitaciones
+Esta es una base de skin en desarrollo, no una skin completa certificada ni un APK independiente. La validación de GitHub Actions comprueba sintaxis XML y referencias de fuentes, pero no sustituye la ejecución dentro de Kodi.
+Los complementos externos están registrados en `config/addons.json`; consulta `docs/ADDON_STATUS.md`. Los nombres no se convierten automáticamente en IDs de paquetes ni se consideran instalados.
