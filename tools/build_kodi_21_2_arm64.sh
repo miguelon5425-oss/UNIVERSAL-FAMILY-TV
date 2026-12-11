@@ -62,7 +62,7 @@ cd "$SOURCE_DIR"
 make -C tools/depends/target/cmakebuildsys BUILD_DIR="$BUILD_DIR"
 
 # Stage the skin in the dependency share directory used by Kodi Android packaging.
-DEPENDS_PATH="$(sed -n 's/^DEPENDS_PATH:\\(PATH\\|STRING\\)=//p' "$BUILD_DIR/CMakeCache.txt" | tail -n 1)"
+DEPENDS_PATH="$(sed -n -e 's/^DEPENDS_PATH:PATH=//p' -e 's/^DEPENDS_PATH:STRING=//p' "$BUILD_DIR/CMakeCache.txt" | tail -n 1)"
 if [[ -z "$DEPENDS_PATH" ]]; then
   DEPENDS_PATH="$BUILD_DIR/build"
 fi
