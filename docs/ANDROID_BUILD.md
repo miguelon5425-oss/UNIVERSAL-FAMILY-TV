@@ -25,7 +25,7 @@ chmod +x tools/build_kodi_21_2_arm64.sh
 tools/build_kodi_21_2_arm64.sh
 ```
 
-El script verifica el commit upstream, cambia el nombre visible, selecciona la skin, convierte los SVG de `assets/brand/` en `ic_launcher.png` y `banner.png` dentro del árbol Android de Kodi, integra la skin y ejecuta el target APK.
+El script verifica el commit upstream, cambia el nombre visible, establece el identificador independiente `com.miguelon5425.universalfamilytv` en `version.txt`, selecciona la skin, convierte los SVG de `assets/brand/` en `ic_launcher.png` y `banner.png` dentro del árbol Android de Kodi, integra la skin y ejecuta el target APK. El identificador es distinto de `org.xbmc.kodi`, por lo que la app no reemplaza Kodi oficial.
 
 ## Identidad visual aprobada
 
@@ -46,3 +46,8 @@ Android ARM64 es el primer objetivo. Android TV y Fire TV requieren pruebas de i
 - [Kodi 21.2 Android build guide](https://github.com/xbmc/xbmc/blob/21.2-Omega/docs/README.Android.md)
 - [Kodi 21.2 source](https://github.com/xbmc/xbmc/tree/21.2-Omega)
 - [Android SDK](https://developer.android.com/studio)
+
+
+## Compilación mediante GitHub Actions
+
+En el repositorio abre **Actions → Build UNIVERSAL FAMILY TV Android ARM64 APK → Run workflow**. Este flujo manual prepara JDK, SDK y NDK, ejecuta la compilación completa y, si se genera, publica el APK como artefacto temporal durante 7 días. La validación normal del repositorio no compila APK.
