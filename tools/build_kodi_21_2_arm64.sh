@@ -9,6 +9,7 @@ SOURCE_DIR="$WORK_ROOT/kodi-21.2"
 BUILD_DIR="$WORK_ROOT/build-arm64"
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/android-tools/android-sdk-linux}}"
 NDK="$SDK/ndk/21.4.7075529"
+DEPENDS_PREFIX="$WORK_ROOT/xbmc-depends"
 JOBS="${JOBS:-2}"
 
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
@@ -55,19 +56,15 @@ cd tools/depends
   --host=aarch64-linux-android \
   --with-sdk-path="$SDK" \
   --with-ndk-path="$NDK" \
-  --prefix="$WORK_ROOT/xbmc-depends"
+  --prefix="$DEPENDS_PREFIX"
 make "-j$JOBS"
 
 cd "$SOURCE_DIR"
 make -C tools/depends/target/cmakebuildsys BUILD_DIR="$BUILD_DIR"
 
-# Stage the skin in the dependency share directory used by Kodi Android packaging.
-DEPENDS_PATH="$(sed -n -e 's/^DEPENDS_PATH:PATH=//p' -e 's/^DEPENDS_PATH:STRING=//p' "$BUILD_DIR/CMakeCache.txt" | tail -n 1)"
-if [[ -z "$DEPENDS_PATH" ]]; then
-  DEPENDS_PATH="$BUILD_DIR/build"
-fi
+# Stage the skin in the dependency prefix used for Android packaging.
 python3 "$PROJECT_ROOT/tools/apply_universal_family_tv.py" \
-  --phase stage --kodi-source "$SOURCE_DIR" --depends-path "$DEPENDS_PATH"
+  --phase stage --kodi-source "$SOURCE_DIR" --depends-path "$DEPENDS_PREFIX"
 
 make -C "$BUILD_DIR" "-j$JOBS"
 make -C "$BUILD_DIR" apk
