@@ -1,0 +1,82 @@
+name: Package UNIVERSAL FAMILY TV skin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skin/**"
+      - ".github/workflows/package-skin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-skin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Kodi skin structure and create ZIP
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import zipfile
+
+          root = Path("skin")
+          manifest_path = root / "addon.xml"
+          addon = ET.parse(manifest_path).getroot()
+
+          if addon.tag != "addon" or addon.get("id") != "skin.universalfamilytv":
+              raise SystemExit("Invalid Kodi skin addon manifest")
+
+          extension = addon.find("./extension[@point='xbmc.gui.skin']")
+          if extension is None:
+              raise SystemExit("Missing xbmc.gui.skin extension")
+
+          resolutions = extension.findall("res")
+          if not resolutions:
+              raise SystemExit("No skin resolution declared")
+
+          folders = {item.get("folder") for item in resolutions}
+          if "1080i" not in folders or not (root / "1080i").is_dir():
+              raise SystemExit("The declared 1080i skin folder is missing")
+
+          xml_files = sorted(root.rglob("*.xml"))
+          if not xml_files:
+              raise SystemExit("No skin XML files found")
+
+          for path in xml_files:
+              ET.parse(path)
+              print(f"XML OK: {path}")
+
+          version = addon.get("version", "0.0.0")
+          output = Path("dist") / f"skin.universalfamilytv-{version}.zip"
+          output.parent.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file():
+                      archive.write(path, Path("skin.universalfamilytv") / path.relative_to(root))
+
+          with zipfile.ZipFile(output) as archive:
+              names = archive.namelist()
+              expected = "skin.universalfamilytv/addon.xml"
+              if expected not in names:
+                  raise SystemExit("ZIP root layout is invalid")
+              ET.fromstring(archive.read(expected))
+
+          print(f"PACKAGE CREATED: {output}")
+          print(f"FILES: {len(names)}")
+
+          PY
+
+      - name: Upload installable skin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: UNIVERSAL-FAMILY-TV-Skin
+          path: dist/skin.universalfamilytv-*.zip
+          if-no-files-found: error
+          retention-days: 14
