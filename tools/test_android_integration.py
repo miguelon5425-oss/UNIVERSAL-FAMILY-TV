@@ -44,7 +44,7 @@ class AndroidIntegrationTests(unittest.TestCase):
         integration.prepare_source(self.source)
 
         version = (self.source / "version.txt").read_text(encoding="utf-8")
-        self.assertIn("APP_NAME UniversalFamilyTV", version)
+        self.assertIn("APP_NAME Kodi", version)
         self.assertIn(
             f"APP_PACKAGE {integration.APP_PACKAGE}", version
         )
