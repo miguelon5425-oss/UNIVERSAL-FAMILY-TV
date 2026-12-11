@@ -29,6 +29,10 @@ jobs:
               root / "1080i" / "Custom_1100_Movies.xml",
               root / "1080i" / "Custom_1101_LiveTV.xml",
               root / "1080i" / "Custom_1102_Entertainment.xml",
+              root / "1080i" / "Custom_1103_TVShows.xml",
+              root / "1080i" / "Custom_1104_Animation.xml",
+              root / "1080i" / "Custom_1105_Jellyfin.xml",
+              root / "1080i" / "Custom_1106_Settings.xml",
               root / "1080i" / "Font.xml",
               root / "colors" / "defaults.xml",
           ]
