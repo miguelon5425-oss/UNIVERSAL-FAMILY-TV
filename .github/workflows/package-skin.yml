@@ -48,6 +48,23 @@ jobs:
           if not xml_files:
               raise SystemExit("No skin XML files found")
 
+          expected_windows = {
+              "custom-1100-movies.xml": 1100,
+              "custom-1101-live-tv.xml": 1101,
+              "custom-1102-entertainment.xml": 1102,
+              "custom-1103-tv-shows.xml": 1103,
+              "custom-1104-animation.xml": 1104,
+              "custom-1105-jellyfin.xml": 1105,
+              "custom-1106-settings.xml": 1106,
+          }
+          for filename, expected_id in expected_windows.items():
+              path = root / "1080i" / filename
+              if not path.is_file():
+                  raise SystemExit(f"Missing Kodi custom window: {filename}")
+              window = ET.parse(path).getroot()
+              if window.tag != "window" or window.get("id") != str(expected_id):
+                  raise SystemExit(f"Invalid custom window ID in {filename}")
+
           for path in xml_files:
               ET.parse(path)
               print(f"XML OK: {path}")
