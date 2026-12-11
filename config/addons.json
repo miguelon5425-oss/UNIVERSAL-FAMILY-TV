@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "base": "Kodi 21.2 Omega",
+  "real_debrid": false,
+  "policy": "Instalar únicamente complementos oficiales o de fuentes autorizadas.",
+  "categories": {
+    "movies": [],
+    "series": [],
+    "animation": [],
+    "live_tv": [],
+    "sports": []
+  },
+  "suggested_official_addons": [
+    {
+      "id": "plugin.video.jellycon",
+      "name": "JellyCon",
+      "purpose": "Acceso a bibliotecas Jellyfin"
+    },
+    {
+      "id": "plugin.video.youtube",
+      "name": "YouTube",
+      "purpose": "Contenido publicado en YouTube"
+    },
+    {
+      "id": "plugin.video.plutotv",
+      "name": "Pluto TV",
+      "purpose": "TV gratuita donde esté disponible"
+    }
+  ],
+  "note": "Verificar disponibilidad regional y compatibilidad con Kodi 21.2 antes de instalar."
+}
