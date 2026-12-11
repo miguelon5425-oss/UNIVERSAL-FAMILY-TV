@@ -6,7 +6,6 @@ import argparse
 import re
 import shutil
 import subprocess
-import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -34,7 +33,7 @@ def verify_source(source: Path) -> None:
         fail(f"Se esperaba Kodi {EXPECTED_COMMIT}, pero se encontró {commit}")
 
 
-def prepare_source(source: Path) -> None:
+def prepare_source(source: Path, project_root: Path) -> None:
     strings = source / "tools/android/packaging/xbmc/strings.xml.in"
     if not strings.is_file():
         fail(f"No existe la plantilla Android: {strings}")
@@ -63,12 +62,17 @@ def prepare_source(source: Path) -> None:
     if changed == 0 and f"<default>{SKIN_ID}</default>" not in content:
         fail("No se pudo establecer la skin personalizada como skin inicial.")
     settings.write_text(content, encoding="utf-8")
-
-    # Parse the edited XML files to catch accidental malformed output.
     ET.parse(settings)
+
+    renderer = project_root / "tools/prepare_brand_assets.py"
+    subprocess.check_call([
+        "python3", str(renderer),
+        "--project-root", str(project_root),
+        "--kodi-source", str(source),
+    ])
     print(f"OK: etiqueta Android = {APP_LABEL}")
     print(f"OK: skin predeterminada = {SKIN_ID}")
-    print("OK: identificador Android sin cambios (org.xbmc.kodi)")
+    print(f"OK: icono/banner de marca generados; package previsto = {APP_PACKAGE}")
 
 
 def stage_skin(project_root: Path, depends_path: Path) -> None:
@@ -105,7 +109,7 @@ def main() -> None:
     verify_source(source)
 
     if args.phase == "prepare":
-        prepare_source(source)
+        prepare_source(source, project_root)
     else:
         if args.depends_path is None:
             fail("--depends-path es obligatorio para --phase stage")
